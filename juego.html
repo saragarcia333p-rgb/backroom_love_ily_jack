@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>♡ deep inside the backrooms ♡</title>
+<style>
+*, *::before, *::after { font-family: "Courier New", Courier, monospace !important; }
+
+:root{--wall:#f1d99b;--wall-dark:#c6a96a;--accent:#8d345d;--light:#fff2f8;--wine:#6d2346;--panel:#ffe7f1;--panel2:#f5c3d9;--depth:0px}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;font-family:"Courier New",Courier,monospace;color:var(--wine)}
+body{min-height:100vh;overflow-x:hidden;background:#8d345d}
+body.modo-archivo{--wall:#f4e3a8;--wall-dark:#c9b36f;--accent:#a98437;--light:#fff8dc;--panel:#fff2c9;--panel2:#ead99d;--wine:#694b1e}
+body.modo-promesa{--wall:#b9dff0;--wall-dark:#6c9eb9;--accent:#34799c;--light:#effaff;--panel:#e5f5ff;--panel2:#c3e1f1;--wine:#234e68}
+body.modo-backrooms{--wall:#a95769;--wall-dark:#552132;--accent:#6d2346;--light:#ffe4eb;--panel:#ffe7f1;--panel2:#e8b5c6;--wine:#571b36}
+body.modo-nicho{--wall:#c5e0b7;--wall-dark:#789d6c;--accent:#638a58;--light:#f3ffed;--panel:#eff9e9;--panel2:#cde2c2;--wine:#3d6038}
+.page{min-height:100vh;padding:22px 16px 40px;background:radial-gradient(circle at 50% 0%,rgba(255,255,255,.2),transparent 42%),repeating-linear-gradient(90deg,rgba(255,255,255,.045) 0 3px,rgba(35,5,20,.035) 3px 6px,transparent 6px 16px),linear-gradient(180deg,var(--wall),var(--wall-dark));position:relative;overflow:hidden}
+.page::after{content:"";position:fixed;inset:0;pointer-events:none;box-shadow:inset 0 0 100px rgba(30,4,18,.3);z-index:10}
+.topline{max-width:900px;margin:0 auto 16px;display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--wine);font-size:12px;letter-spacing:.08em}
+.back{color:inherit;text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:3px}
+.heading{text-align:center;position:relative;z-index:2;margin:5px auto 18px}
+.heading h1{font-size:clamp(24px,5vw,38px);margin:0 0 8px;color:var(--light);text-shadow:2px 2px var(--accent),0 0 12px rgba(255,255,255,.4)}
+.heading p{margin:0;font-size:13px;color:var(--wine)}
+.corridor-wrap{height:clamp(190px,32vh,300px);max-width:850px;margin:0 auto 20px;position:relative;perspective:650px;overflow:hidden;border:2px solid rgba(255,255,255,.55);box-shadow:0 8px 0 rgba(50,8,25,.25);background:#24101d}
+.corridor{position:absolute;inset:0;transform-style:preserve-3d;transform:translateZ(calc(var(--depth)* -1));transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}
+.ceiling{position:absolute;left:0;right:0;top:0;height:22%;background:repeating-linear-gradient(90deg,rgba(255,255,255,.13) 0 3px,transparent 3px 44px),linear-gradient(var(--wall),var(--wall-dark));clip-path:polygon(15% 0,85% 0,100% 100%,0 100%)}
+.backwall{position:absolute;left:15%;right:15%;top:20%;bottom:22%;background:repeating-linear-gradient(90deg,rgba(255,255,255,.12) 0 3px,transparent 3px 30px),linear-gradient(90deg,var(--wall-dark),var(--wall),var(--wall-dark));border:2px solid rgba(255,255,255,.2)}
+.side{position:absolute;top:0;bottom:0;width:50%;background:repeating-linear-gradient(90deg,rgba(255,255,255,.12) 0 3px,transparent 3px 35px),linear-gradient(90deg,var(--wall-dark),var(--wall));}
+.side.left{left:0;clip-path:polygon(0 0,30% 20%,30% 78%,0 100%)}
+.side.right{right:0;clip-path:polygon(70% 20%,100% 0,100% 100%,70% 78%)}
+.path{position:absolute;left:0;right:0;bottom:0;height:42%;background:repeating-linear-gradient(90deg,rgba(255,255,255,.08) 0 2px,transparent 2px 70px),linear-gradient(180deg,var(--wall-dark),#5a3443);clip-path:polygon(30% 0,70% 0,100% 100%,0 100%)}
+.distant-door{position:absolute;left:43%;top:28%;width:14%;height:43%;border:5px solid var(--light);background:linear-gradient(90deg,var(--accent),var(--wine));box-shadow:0 0 20px rgba(0,0,0,.4)}
+.distant-door::after{content:"";position:absolute;inset:8px;border:1px solid rgba(255,255,255,.4)}
+.depth-label{position:absolute;right:10px;bottom:8px;color:#fff;font-size:11px;text-shadow:1px 1px #32101f;z-index:2}
+.card{position:relative;z-index:2;width:min(720px,100%);margin:0 auto;border:2px solid var(--light);background:linear-gradient(180deg,var(--panel),var(--panel2));box-shadow:7px 7px 0 rgba(48,8,27,.42)}
+.cardbar{background:var(--accent);color:var(--light);padding:10px 13px;display:flex;justify-content:space-between;gap:10px;font-size:12px;font-weight:bold}
+.cardbody{padding:clamp(18px,4vw,30px);text-align:center}
+.progress{font-size:12px;letter-spacing:.08em;margin-bottom:12px;color:var(--wine)}
+.question{font-size:clamp(18px,3.8vw,25px);line-height:1.4;margin:0 0 18px;color:var(--wine)}
+.answer{display:block;width:100%;min-height:48px;resize:vertical;border:2px solid var(--accent);background:rgba(255,255,255,.75);padding:12px;font:16px "Courier New",Courier,monospace;color:var(--wine);outline:none}
+.answer:focus{box-shadow:0 0 0 3px rgba(255,255,255,.7)}
+.timerline{height:8px;background:rgba(80,20,45,.15);margin:15px 0 8px;overflow:hidden}
+.timerbar{height:100%;width:100%;background:var(--accent);transform-origin:left;transition:width 1s linear}
+.timertext{font-size:12px;color:var(--wine)}
+.actions{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin-top:18px}
+.btn{border:2px solid var(--light);background:var(--accent);color:var(--light);padding:11px 20px;font:bold 13px "Courier New",Courier,monospace;letter-spacing:.06em;box-shadow:4px 4px 0 var(--wine);cursor:pointer}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.secondary{background:transparent;color:var(--wine);border-color:var(--accent)}
+.hidden{display:none!important}
+.result-level{font-size:clamp(24px,5vw,36px);margin:0 0 8px;color:var(--result-color,var(--accent));text-shadow:1px 1px rgba(255,255,255,.8)}
+.result-points{font-size:18px;margin:0 0 10px}
+.result-answer{font-size:14px;line-height:1.5;overflow-wrap:anywhere}
+.answer-key{margin:18px auto 0;text-align:left;border-top:1px solid rgba(90,30,55,.25);padding-top:14px}
+.answer-key h3{font-size:14px;text-align:center}
+.tier{display:flex;justify-content:space-between;gap:12px;padding:7px 4px;border-bottom:1px dashed rgba(90,30,55,.2);font-size:12px}
+.tier strong{white-space:nowrap}
+.summary-list{margin:16px 0;text-align:left}
+.summary-row{padding:10px 0;border-bottom:1px dashed rgba(90,30,55,.3);font-size:12px;line-height:1.5}
+.summary-row b{display:block;font-size:13px}
+.total{font-size:clamp(24px,5vw,34px);margin:14px 0;color:var(--accent)}
+@media(max-width:600px){.page{padding:14px 10px 28px}.topline{font-size:10px}.heading{margin-bottom:13px}.corridor-wrap{height:190px;margin-bottom:14px}.cardbody{padding:17px 13px}.question{font-size:18px}.answer{font-size:16px}.btn{width:100%;max-width:280px}.tier{font-size:11px}.depth-label{font-size:10px}}
+@media(max-width:360px){.corridor-wrap{height:165px}.heading h1{font-size:23px}.topline{flex-wrap:wrap}}
+
+/* BACKROOMS: escenario inmersivo a pantalla completa */
+.modo-backrooms .page{height:100svh;min-height:100svh;padding:0;overflow:hidden;background:#160b12}
+.modo-backrooms .corridor-wrap{position:fixed;inset:0;width:100vw;height:100svh;max-width:none;margin:0;border:0;overflow:hidden;perspective:1050px;perspective-origin:50% 46%;background:radial-gradient(ellipse at 50% 42%,rgba(255,211,219,.13),transparent 42%),linear-gradient(180deg,#27101c 0%,#6c2b3c 48%,#160b12 100%);box-shadow:none;z-index:0}
+.modo-backrooms .corridor{inset:-5%;transform-style:preserve-3d;transform:translateZ(calc(var(--depth) * -0.35));transition:transform 1.8s cubic-bezier(.15,.7,.2,1)}
+.modo-backrooms .ceiling{left:8%;right:8%;top:-12%;height:64%;clip-path:polygon(25% 0,75% 0,100% 100%,0 100%);background:repeating-linear-gradient(90deg,rgba(255,244,226,.13) 0 2px,transparent 2px 68px),repeating-linear-gradient(0deg,rgba(30,8,17,.14) 0 3px,transparent 3px 55px),linear-gradient(180deg,#8b5360,#4b202e);transform:rotateX(-12deg) translateZ(-35px);transform-origin:center top;filter:brightness(.85)}
+.modo-backrooms .side{top:0;bottom:0;width:54%;background:repeating-linear-gradient(0deg,rgba(255,239,222,.09) 0 2px,transparent 2px 58px),repeating-linear-gradient(90deg,rgba(255,239,222,.1) 0 2px,transparent 2px 72px),linear-gradient(90deg,#32121f,#9b5361 54%,#542637);}
+.modo-backrooms .side.left{left:-3%;clip-path:polygon(0 0,100% 17%,100% 83%,0 100%);transform:perspective(700px) rotateY(8deg);transform-origin:right center;}
+.modo-backrooms .side.right{right:-3%;clip-path:polygon(0 17%,100% 0,100% 100%,0 83%);transform:perspective(700px) rotateY(-8deg);transform-origin:left center;background:repeating-linear-gradient(0deg,rgba(255,239,222,.08) 0 2px,transparent 2px 58px),repeating-linear-gradient(90deg,rgba(255,239,222,.08) 0 2px,transparent 2px 72px),linear-gradient(270deg,#29101b,#824455 54%,#4a2030)}
+.modo-backrooms .backwall{left:35%;right:35%;top:17%;bottom:22%;background:repeating-linear-gradient(90deg,rgba(255,239,222,.1) 0 2px,transparent 2px 36px),repeating-linear-gradient(0deg,rgba(30,8,17,.12) 0 2px,transparent 2px 38px),linear-gradient(90deg,#4c2030,#a55c6c,#4c2030);border:2px solid rgba(255,230,232,.28);box-shadow:0 0 60px rgba(0,0,0,.55);transform:translateZ(-240px) scale(1.25)}
+.modo-backrooms .path{left:0;right:0;bottom:-4%;height:57%;background:repeating-linear-gradient(90deg,rgba(255,241,226,.13) 0 2px,transparent 2px 90px),repeating-linear-gradient(0deg,rgba(25,6,14,.18) 0 2px,transparent 2px 52px),linear-gradient(180deg,#6f3445,#1c0d16);clip-path:polygon(35% 0,65% 0,100% 100%,0 100%);transform:rotateX(8deg);transform-origin:center bottom}
+.modo-backrooms .distant-door{left:43%;top:31%;width:14%;height:39%;border:5px solid #ffdce3;background:linear-gradient(90deg,#391322,#a44d65,#391322);box-shadow:0 0 35px rgba(255,192,209,.25),0 0 100px rgba(0,0,0,.65);transform:translateZ(-190px)}
+.modo-backrooms .distant-door::after{inset:10px;border:1px solid rgba(255,255,255,.5)}
+.modo-backrooms .corridor-wrap::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 30%,rgba(12,2,8,.35) 100%),linear-gradient(90deg,rgba(15,3,9,.35),transparent 18%,transparent 82%,rgba(15,3,9,.35));animation:backroomPulse 8s ease-in-out infinite}
+.modo-backrooms .topline{position:absolute;top:15px;left:20px;right:20px;max-width:none;margin:0;z-index:4;color:#ffe4eb;text-shadow:1px 1px #270a16}
+.modo-backrooms .heading{position:absolute;top:48px;left:0;right:0;margin:0 auto;z-index:3;text-shadow:0 2px 12px rgba(0,0,0,.65)}
+.modo-backrooms .heading h1{font-size:clamp(23px,4vw,34px);letter-spacing:.08em}
+.modo-backrooms .heading p{color:#ffe4eb;font-size:11px;text-shadow:0 1px 5px #210b14}
+.modo-backrooms .depth-label{position:absolute;right:22px;bottom:calc(61svh + 24px);z-index:4;color:#ffe4eb;font-size:11px}
+.modo-backrooms .card{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);width:min(420px,calc(100vw - 28px));max-height:58svh;overflow-y:auto;z-index:5;border:1px solid rgba(255,228,235,.85);background:rgba(255,231,241,.94);box-shadow:0 14px 50px rgba(0,0,0,.48),0 0 30px rgba(255,181,203,.13);backdrop-filter:blur(8px)}
+.modo-backrooms .cardbar{padding:7px 11px;font-size:10px}
+.modo-backrooms .cardbody{padding:13px 17px 15px}
+.modo-backrooms .progress{font-size:10px;margin-bottom:7px}
+.modo-backrooms .question{font-size:clamp(15px,2.4vw,19px);margin:0 0 10px;line-height:1.3}
+.modo-backrooms .answer{width:100%;min-height:36px;height:36px;padding:7px 10px;font-size:13px;resize:none}
+.modo-backrooms .timerline{height:5px;margin:9px 0 5px}
+.modo-backrooms .timertext{font-size:10px}
+.modo-backrooms .actions{margin-top:10px;gap:8px}
+.modo-backrooms .btn{padding:8px 16px;font-size:11px}
+.modo-backrooms .answer-key{margin-top:10px;padding-top:8px}
+.modo-backrooms .answer-key h3{margin:4px 0;font-size:11px}
+.modo-backrooms .tier{padding:5px 3px;font-size:10px}
+.modo-backrooms .result-level{font-size:24px}
+.modo-backrooms .result-points{font-size:14px}
+.modo-backrooms .result-answer{font-size:12px}
+@keyframes backroomPulse{0%,100%{opacity:.82}50%{opacity:1}}
+.all-games-summary{margin:20px 0 10px;padding:14px;border:1px solid rgba(90,30,55,.3);background:rgba(255,255,255,.28);text-align:left}
+.all-games-summary h3{text-align:center;font-size:14px;margin:0 0 10px}
+.all-games-summary .summary-row{display:flex;justify-content:space-between;gap:12px;align-items:center}
+.all-games-summary .summary-row b{display:inline;font-size:12px}
+.all-games-summary .summary-row span{white-space:nowrap}
+.final-love-message{margin:14px 0 0;padding-top:12px;border-top:1px dashed rgba(90,30,55,.35);font-weight:bold;text-align:center;line-height:1.55}
+@media(max-width:600px){.modo-backrooms .topline{left:12px;right:12px;top:10px;font-size:10px}.modo-backrooms .heading{top:42px}.modo-backrooms .heading h1{font-size:22px}.modo-backrooms .heading p{font-size:10px}.modo-backrooms .card{bottom:10px;width:calc(100vw - 20px);max-height:62svh}.modo-backrooms .cardbody{padding:11px 12px}.modo-backrooms .depth-label{right:12px;bottom:calc(64svh + 16px)}.modo-backrooms .distant-door{width:18%;left:41%}}
+@media(max-height:650px){.modo-backrooms .heading{top:38px}.modo-backrooms .heading h1{font-size:20px}.modo-backrooms .card{max-height:54svh}.modo-backrooms .depth-label{bottom:calc(56svh + 15px)}}
+
+
+/* BACKROOMS V2 — sala a pantalla completa y perspectiva reforzada */
+body.modo-backrooms{height:100vh;height:100svh;min-height:0;overflow:hidden;background:#10070d}
+body.modo-backrooms .page{position:static;width:100vw;height:100vh;height:100svh;min-height:0;padding:0;margin:0;overflow:hidden;background:transparent}
+body.modo-backrooms .page::after{z-index:2;box-shadow:inset 0 0 150px 35px rgba(8,0,6,.72);pointer-events:none}
+body.modo-backrooms .corridor-wrap{position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;height:100svh!important;max-width:none!important;margin:0!important;border:0!important;overflow:hidden!important;perspective:520px!important;perspective-origin:50% 43%!important;z-index:0!important;background:radial-gradient(ellipse at 50% 34%,rgba(255,205,218,.2),transparent 30%),linear-gradient(180deg,#27101c 0%,#6b3043 43%,#160811 100%)!important;box-shadow:none!important}
+body.modo-backrooms .corridor{position:absolute;inset:-9%!important;transform-style:preserve-3d!important;transform:translateZ(calc(var(--depth)*-.55))!important;transition:transform 2.2s cubic-bezier(.15,.7,.2,1)!important}
+body.modo-backrooms .ceiling{left:4%!important;right:4%!important;top:-30%!important;height:83%!important;clip-path:polygon(28% 0,72% 0,100% 100%,0 100%)!important;background:repeating-linear-gradient(90deg,rgba(255,238,226,.2) 0 2px,transparent 2px 75px),repeating-linear-gradient(0deg,rgba(24,5,14,.18) 0 3px,transparent 3px 52px),linear-gradient(180deg,#b77b88 0%,#6b3546 70%,#3b1727 100%)!important;transform:rotateX(-27deg) translateZ(-55px)!important;transform-origin:center top!important;filter:brightness(.88)!important;box-shadow:inset 0 -35px 55px rgba(13,2,8,.45)}
+body.modo-backrooms .side{top:-3%!important;bottom:-3%!important;width:61%!important;background:repeating-linear-gradient(0deg,rgba(255,232,224,.13) 0 2px,transparent 2px 54px),repeating-linear-gradient(90deg,rgba(255,232,224,.12) 0 2px,transparent 2px 78px),linear-gradient(90deg,#200b16 0%,#77394b 48%,#b16b78 100%)!important;box-shadow:inset 0 0 70px rgba(12,1,7,.55)}
+body.modo-backrooms .side.left{left:-8%!important;clip-path:polygon(0 0,100% 13%,100% 87%,0 100%)!important;transform:perspective(420px) rotateY(22deg)!important;transform-origin:right center!important}
+body.modo-backrooms .side.right{right:-8%!important;clip-path:polygon(0 13%,100% 0,100% 100%,0 87%)!important;transform:perspective(420px) rotateY(-22deg)!important;transform-origin:left center!important;background:repeating-linear-gradient(0deg,rgba(255,232,224,.12) 0 2px,transparent 2px 54px),repeating-linear-gradient(90deg,rgba(255,232,224,.1) 0 2px,transparent 2px 78px),linear-gradient(270deg,#200b16 0%,#713347 48%,#a65f70 100%)!important}
+body.modo-backrooms .side::before{content:"";position:absolute;left:8%;right:8%;top:20%;height:2px;background:rgba(255,218,226,.48);box-shadow:0 0 12px rgba(255,185,204,.5),0 22vh 0 rgba(255,218,226,.18),0 44vh 0 rgba(255,218,226,.13)}
+body.modo-backrooms .side::after{content:"";position:absolute;top:24%;bottom:18%;left:18%;width:2px;background:rgba(255,224,230,.18);box-shadow:120px 0 0 rgba(255,224,230,.1),240px 0 0 rgba(255,224,230,.08)}
+body.modo-backrooms .backwall{left:39%!important;right:39%!important;top:12%!important;bottom:25%!important;background:repeating-linear-gradient(90deg,rgba(255,239,230,.14) 0 2px,transparent 2px 34px),repeating-linear-gradient(0deg,rgba(25,4,12,.18) 0 2px,transparent 2px 34px),linear-gradient(90deg,#3b1726,#b16b7b 50%,#3b1726)!important;border:3px solid rgba(255,225,230,.4)!important;box-shadow:0 0 85px rgba(0,0,0,.7),0 0 40px rgba(255,180,200,.14)!important;transform:translateZ(-360px) scale(1.7)!important}
+body.modo-backrooms .path{left:-10%!important;right:-10%!important;bottom:-12%!important;height:67%!important;background:repeating-linear-gradient(90deg,rgba(255,232,221,.19) 0 2px,transparent 2px 86px),repeating-linear-gradient(0deg,rgba(20,3,10,.25) 0 2px,transparent 2px 50px),linear-gradient(180deg,#9b5365 0%,#482031 55%,#10070d 100%)!important;clip-path:polygon(39% 0,61% 0,100% 100%,0 100%)!important;transform:rotateX(17deg) translateZ(-18px)!important;transform-origin:center bottom!important;box-shadow:inset 0 30px 60px rgba(255,205,215,.12)}
+body.modo-backrooms .path::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 49.7%,rgba(255,226,231,.18) 50%,transparent 50.3%);}
+body.modo-backrooms .distant-door{left:44%!important;top:23%!important;width:12%!important;height:47%!important;border:5px solid #ffe0e8!important;background:linear-gradient(90deg,#250b17,#a94f68 48%,#260c18)!important;box-shadow:0 0 28px rgba(255,192,209,.45),0 0 100px rgba(0,0,0,.9),inset 0 0 25px rgba(0,0,0,.65)!important;transform:translateZ(-290px)!important}
+body.modo-backrooms .distant-door::after{inset:12px!important;border:2px solid rgba(255,235,239,.5)!important;box-shadow:inset 0 0 20px rgba(0,0,0,.5)}
+body.modo-backrooms .corridor-wrap::before{content:"";position:absolute;z-index:1;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(255,220,229,.13),transparent 22%,transparent 72%,rgba(0,0,0,.38));animation:roomLight 7s ease-in-out infinite}
+body.modo-backrooms .corridor-wrap::after{z-index:2!important;background:radial-gradient(ellipse at 50% 45%,transparent 22%,rgba(8,0,6,.68) 100%),linear-gradient(90deg,rgba(8,0,6,.38),transparent 24%,transparent 76%,rgba(8,0,6,.38))!important}
+body.modo-backrooms .topline{position:fixed!important;top:18px!important;left:24px!important;right:24px!important;max-width:none!important;margin:0!important;z-index:8!important;color:#ffe4eb!important;text-shadow:0 2px 8px #17050d}
+body.modo-backrooms .heading{position:fixed!important;top:54px!important;left:0!important;right:0!important;margin:0 auto!important;z-index:7!important;text-shadow:0 3px 18px rgba(0,0,0,.9)}
+body.modo-backrooms .heading h1{font-size:clamp(25px,3.2vw,40px)!important;letter-spacing:.13em!important}
+body.modo-backrooms .heading p{color:#ffe4eb!important;font-size:11px!important;text-shadow:0 2px 8px #17050d}
+body.modo-backrooms .depth-label{position:fixed!important;right:26px!important;bottom:calc(40vh + 22px)!important;z-index:7!important;color:#ffe4eb!important;text-shadow:0 2px 8px #17050d}
+body.modo-backrooms .card{position:fixed!important;left:50%!important;bottom:24px!important;transform:translateX(-50%)!important;width:min(340px,calc(100vw - 32px))!important;max-height:37vh!important;overflow-y:auto!important;z-index:9!important;border:1px solid rgba(255,225,235,.9)!important;background:rgba(255,231,241,.91)!important;box-shadow:0 18px 65px rgba(0,0,0,.68),0 0 34px rgba(255,181,203,.22)!important;backdrop-filter:blur(12px)!important}
+body.modo-backrooms .cardbar{padding:6px 10px!important;font-size:9px!important}
+body.modo-backrooms .cardbody{padding:10px 13px 11px!important}
+body.modo-backrooms .progress{font-size:9px!important;margin-bottom:5px!important}
+body.modo-backrooms .question{font-size:clamp(14px,1.55vw,17px)!important;line-height:1.25!important;margin:0 0 8px!important}
+body.modo-backrooms .answer{width:78%!important;min-height:31px!important;height:31px!important;margin:0 auto!important;padding:5px 8px!important;font-size:12px!important;resize:none!important}
+body.modo-backrooms .timerline{height:4px!important;margin:7px 0 4px!important}
+body.modo-backrooms .timertext{font-size:9px!important}
+body.modo-backrooms .actions{margin-top:8px!important;gap:6px!important}
+body.modo-backrooms .btn{width:auto!important;max-width:none!important;padding:6px 13px!important;font-size:10px!important;box-shadow:2px 2px 0 var(--wine)!important}
+body.modo-backrooms .answer-key{margin-top:8px!important;padding-top:6px!important}
+body.modo-backrooms .answer-key h3{margin:3px 0!important;font-size:10px!important}
+body.modo-backrooms .tier{padding:4px 3px!important;font-size:9px!important}
+body.modo-backrooms .result-level{font-size:21px!important}
+body.modo-backrooms .result-points{font-size:12px!important}
+body.modo-backrooms .result-answer{font-size:10px!important}
+@keyframes roomLight{0%,100%{opacity:.55}50%{opacity:1}}
+@media(max-width:600px){body.modo-backrooms .topline{top:12px!important;left:12px!important;right:12px!important;font-size:9px!important}body.modo-backrooms .heading{top:46px!important}body.modo-backrooms .heading h1{font-size:22px!important}body.modo-backrooms .heading p{font-size:9px!important}body.modo-backrooms .depth-label{right:13px!important;bottom:calc(39vh + 16px)!important;font-size:9px!important}body.modo-backrooms .card{bottom:14px!important;width:min(310px,calc(100vw - 28px))!important;max-height:38vh!important}body.modo-backrooms .cardbody{padding:9px 10px!important}body.modo-backrooms .question{font-size:14px!important}body.modo-backrooms .answer{width:82%!important;height:30px!important;min-height:30px!important}}
+@media(max-height:650px){body.modo-backrooms .heading{top:40px!important}body.modo-backrooms .heading h1{font-size:20px!important}body.modo-backrooms .card{max-height:34vh!important;bottom:10px!important}body.modo-backrooms .depth-label{bottom:calc(36vh + 14px)!important}}
+
+</style>
+</head>
+<body>
+<main class="page">
+  <div class="topline"><a class="back" href="game.html">← VOLVER A LAS PUERTAS</a><span id="modeTag">♡ ARCHIVO ♡</span></div>
+  <header class="heading"><h1>♡ deeper and deeper ♡</h1><p>there is no way out, only another door...</p></header>
+  <section class="corridor-wrap" aria-label="Pasillo de las backrooms"><div class="corridor" id="corridor"><div class="ceiling"></div><div class="side left"></div><div class="side right"></div><div class="backwall"></div><div class="path"></div><div class="distant-door"></div></div><div class="depth-label" id="depthLabel">0 m² explored</div></section>
+  <section class="card" id="questionCard">
+    <div class="cardbar"><span id="cardMode">♡ ARCHIVO ♡</span><span>20 SECONDS</span></div>
+    <div class="cardbody">
+      <div class="progress" id="progress">QUESTION 1 / 7</div>
+      <h2 class="question" id="questionText">Loading...</h2>
+      <input class="answer" id="answerInput" type="text" autocomplete="off" placeholder="Escribe tu respuesta aquí..." aria-label="Tu respuesta">
+      <div class="timerline"><div class="timerbar" id="timerBar"></div></div>
+      <div class="timertext" id="timerText">20 segundos</div>
+      <div class="actions"><button class="btn" id="submitAnswer">RESPONDER</button></div>
+    </div>
+  </section>
+  <section class="card hidden" id="resultCard">
+    <div class="cardbar"><span>♡ YOUR ANSWER ♡</span><span id="resultQuestionNo"></span></div>
+    <div class="cardbody">
+      <h2 class="result-level" id="resultLevel"></h2>
+      <p class="result-points" id="resultPoints"></p>
+      <p class="result-answer" id="resultAnswer"></p>
+      <div class="answer-key" id="answerKey"></div>
+      <div class="actions"><button class="btn" id="nextQuestion">SIGUIENTE PREGUNTA</button></div>
+    </div>
+  </section>
+  <section class="card hidden" id="summaryCard">
+    <div class="cardbar"><span>♡ END OF THIS ROOM ♡</span><span id="summaryMode"></span></div>
+    <div class="cardbody">
+      <h2 class="question">Has llegado hasta aquí.</h2>
+      <p class="total" id="totalScore"></p>
+      <p id="totalDepth"></p>
+      <div class="summary-list" id="summaryList"></div>
+      <section class="all-games-summary" id="allGamesSummary">
+        <h3>♡ RECOPILACIÓN DE LAS CUATRO PUERTAS ♡</h3>
+        <p id="gamesProgress">0 / 4 puertas completadas</p>
+        <div id="allGamesBreakdown"></div>
+        <p class="final-love-message hidden" id="finalLoveMessage"></p>
+      </section>
+      <div class="actions"><button class="btn" id="otherDoorButton" onclick="location.href='game.html'">OTRA PUERTA</button><button class="btn secondary" onclick="location.href='index.html'">VOLVER A MI HABITACIÓN</button></div>
+    </div>
+  </section>
+</main>
+<script src="preguntas.js"></script>
+<script src="puntuacion.js"></script>
+<script src="juego.js"></script>
+</body>
+</html>
